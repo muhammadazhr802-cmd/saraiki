@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Sonora Studio</string>
+    <string name="auth_headline">Sonora Studio</string>
+    <string name="auth_subtitle">Real-time Gemini voice, multi-model chat, precision audio transcription, and Lyria music creation—synced securely to your account.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_privacy_note">Your conversations, transcriptions, and tracks are isolated per Google account in Cloud Firestore.</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_transcribe">Transcribe</string>
+    <string name="nav_music">Music</string>
+    <string name="studio_settings_title">Studio Account &amp; Sync</string>
+    <string name="sign_out_label">Sign Out</string>
+    <string name="record_permission_required">Microphone permission is required for live voice and audio recording.</string>
+    <string name="grant_mic_permission">Enable Microphone</string>
+</resources>

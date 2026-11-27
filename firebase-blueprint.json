@@ -1,0 +1,334 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user studio profile and model/voice preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (owner-only PII)."
+        },
+        "preferredChatModel": {
+          "type": "string",
+          "enum": [
+            "gemini-4-hydrogen",
+            "gemini-4-carbon",
+            "gemini-4-neon",
+            "gemini-3.1-flash-lite",
+            "gemini-3.8-flash"
+          ],
+          "description": "Default Gemini model for multi-turn chat."
+        },
+        "preferredVoice": {
+          "type": "string",
+          "description": "Default Gemini Live API voice name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "preferredChatModel",
+        "preferredVoice",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Multi-turn Gemini chat conversation thread metadata and system instruction.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title."
+        },
+        "modelId": {
+          "type": "string",
+          "enum": [
+            "gemini-4-hydrogen",
+            "gemini-4-carbon",
+            "gemini-4-neon",
+            "gemini-3.1-flash-lite",
+            "gemini-3.8-flash"
+          ],
+          "description": "Selected Gemini model ID."
+        },
+        "personaName": {
+          "type": "string",
+          "description": "Active chatbot persona label."
+        },
+        "systemInstruction": {
+          "type": "string",
+          "description": "System instruction defining the chatbot role."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Truncated preview of the latest message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of messages in the thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "modelId",
+        "personaName",
+        "systemInstruction",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message turn inside a multi-turn Gemini chat session.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Parent ChatSession ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Speaker role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Model ID used for this turn."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "sessionId",
+        "role",
+        "text",
+        "modelId",
+        "createdAt"
+      ]
+    },
+    "VoiceSession": {
+      "title": "VoiceSession",
+      "description": "Saved Live API voice conversation transcript and metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Live API model ID (e.g., gemini-3.8-live)."
+        },
+        "voiceName": {
+          "type": "string",
+          "description": "Synthesized voice name used in the Live session."
+        },
+        "systemInstruction": {
+          "type": "string",
+          "description": "System instruction for the live voice assistant."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Combined input and output voice transcription log."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Duration of the voice conversation in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "modelId",
+        "voiceName",
+        "systemInstruction",
+        "transcript",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "AudioTranscription": {
+      "title": "AudioTranscription",
+      "description": "Audio recording or file transcription generated by Gemini.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Transcription label or title."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Transcription model ID (e.g., gemini-3.5-transcribe)."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["microphone", "file"],
+          "description": "Audio capture source."
+        },
+        "transcriptText": {
+          "type": "string",
+          "description": "Generated transcription text."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Audio duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "modelId",
+        "sourceType",
+        "transcriptText",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "MusicTrack": {
+      "title": "MusicTrack",
+      "description": "Lyria music generation request metadata and status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Track title."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Musical prompt describing genre, tempo, mood, and instruments."
+        },
+        "modelId": {
+          "type": "string",
+          "enum": ["lyria-3-clip-preview", "lyria-3-pro-preview"],
+          "description": "Lyria model identifier."
+        },
+        "durationLabel": {
+          "type": "string",
+          "enum": ["30s Clip", "Full Track"],
+          "description": "Requested track duration tier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed"],
+          "description": "Generation status."
+        },
+        "localFileName": {
+          "type": "string",
+          "description": "Optional local cache filename when audio output was saved."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Optional error details if generation failed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "modelId",
+        "durationLabel",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User studio profile and preferences isolated per authenticated user."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Multi-turn Gemini chat sessions owned by the user."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user chat session."
+    },
+    "/users/{userId}/voiceSessions/{voiceSessionId}": {
+      "schema": { "$ref": "#/entities/VoiceSession" },
+      "description": "Saved Live API voice conversation transcripts."
+    },
+    "/users/{userId}/transcriptions/{transcriptionId}": {
+      "schema": { "$ref": "#/entities/AudioTranscription" },
+      "description": "Saved audio transcriptions."
+    },
+    "/users/{userId}/musicTracks/{trackId}": {
+      "schema": { "$ref": "#/entities/MusicTrack" },
+      "description": "Lyria music generation history and metadata."
+    }
+  }
+}
